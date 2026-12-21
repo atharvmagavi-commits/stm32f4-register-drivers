@@ -1,0 +1,5 @@
+using sysbus
+mach create "f407"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+sysbus LoadELF @C:/Users/athar/STM32CubeIDE/workspace_2.3.0/stm32f4-register-drivers/Debug/stm32f4-register-drivers.elf
+start

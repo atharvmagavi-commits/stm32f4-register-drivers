@@ -1,0 +1,9 @@
+Debug/
+Release/
+*.o
+*.elf
+*.map
+*.list
+*.su
+*.cyclo
+.settings/
