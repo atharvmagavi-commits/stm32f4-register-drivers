@@ -16,14 +16,21 @@
  ******************************************************************************
  */
 
-#include <stdint.h>
-
-#if !defined(__SOFT_FP__) && defined(__ARM_FP)
-  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-#endif
+#include "stm32f4_regs.h"
 
 int main(void)
 {
-    /* Loop forever */
-	for(;;);
+    /* 1. Turn on the GPIOD clock (bit 3 of AHB1ENR) */
+    RCC->AHB1ENR |= (1UL << 3);
+
+    /* 2. Pin 12 as output: MODER bits 25:24 = 01 */
+    GPIOD->MODER &= ~(3UL << 24);   /* clear both bits */
+    GPIOD->MODER |=  (1UL << 24);   /* set mode 01 */
+
+    /* 3. Drive pin 12 high (bit 12 of ODR) */
+    GPIOD->ODR |= (1UL << 12);
+
+    for (;;)
+    {
+    }
 }

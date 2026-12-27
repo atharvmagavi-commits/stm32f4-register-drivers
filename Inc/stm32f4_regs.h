@@ -35,7 +35,7 @@ typedef struct {
 #define GPIOC  ((GPIO_TypeDef *) GPIOC_BASE)
 #define GPIOD  ((GPIO_TypeDef *) GPIOD_BASE)
 
- Static_assert(offsetof(GPIO_TypeDef, AFRH) == 0x24, "GPIO AFRH offset wrong");
+_Static_assert(offsetof(GPIO_TypeDef, AFRH) == 0x24, "GPIO AFRH offset wrong");
 
 
  typedef struct {
