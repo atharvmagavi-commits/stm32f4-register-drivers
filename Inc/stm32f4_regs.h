@@ -90,6 +90,9 @@ _Static_assert(offsetof(SysTick_TypeDef, VAL) == 0x08, "SysTick VAL offset wrong
 #define GPIO_ODR_OD12 (1UL << 12)
 #define SYSTICK_BASE (0xE000E010UL)
 #define SYSTICK  ((SysTick_TypeDef *) SYSTICK_BASE)
+#define SYSTICK_CTRL_ENABLE  (1UL<<0)
+#define SYSTICK_CTRL_TICKINT  (1UL<<1)
+#define SYSTICK_CTRL_CLKSOURCE  (1UL<<2)
 #endif /* STM32F4_REGS_H_ */
 
 

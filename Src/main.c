@@ -18,8 +18,26 @@
 
 #include "stm32f4_regs.h"
 
+volatile uint32_t ms_ticks = 0;
+
+void systick_init(void)
+{
+    SYSTICK->LOAD = 15999;      /* 16 MHz / 1000 - 1 = 1 ms */
+    SYSTICK->VAL  = 0;          /* clear the current count */
+    SYSTICK->CTRL = SYSTICK_CTRL_CLKSOURCE |
+                    SYSTICK_CTRL_TICKINT   |
+                    SYSTICK_CTRL_ENABLE;
+}
+
+void SysTick_Handler(void)
+{
+    ms_ticks++;
+}
+
 int main(void)
 {
+    systick_init();
+
     /* enable GPIOD clock */
     RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN;
 
