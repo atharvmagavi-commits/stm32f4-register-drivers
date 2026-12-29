@@ -76,6 +76,10 @@ _Static_assert(offsetof(RCC_TypeDef, APB2ENR)    == 0x44, "RCC APB2ENR offset wr
 _Static_assert(offsetof(RCC_TypeDef, PLLI2SCFGR) == 0x84, "RCC PLLI2SCFGR offset wrong");
 
 #define RCC  ((RCC_TypeDef *) RCC_BASE)
+#define RCC_AHB1ENR_GPIODEN   (1UL << 3)
+#define GPIO_MODER_MODE12_MASK (3UL << 24)
+#define GPIO_MODER_MODE12_OUT  (1UL << 24)
+#define GPIO_ODR_OD12 (1UL << 12)
 #endif /* STM32F4_REGS_H_ */
 
 

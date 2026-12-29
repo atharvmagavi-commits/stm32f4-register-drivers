@@ -20,17 +20,18 @@
 
 int main(void)
 {
-    /* 1. Turn on the GPIOD clock (bit 3 of AHB1ENR) */
-    RCC->AHB1ENR |= (1UL << 3);
+    /* enable GPIOD clock */
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN;
 
-    /* 2. Pin 12 as output: MODER bits 25:24 = 01 */
-    GPIOD->MODER &= ~(3UL << 24);   /* clear both bits */
-    GPIOD->MODER |=  (1UL << 24);   /* set mode 01 */
+    /* PD12 as output: clear the 2-bit field, then set mode 01 */
+    GPIOD->MODER &= ~GPIO_MODER_MODE12_MASK;
+    GPIOD->MODER |=  GPIO_MODER_MODE12_OUT;
 
-    /* 3. Drive pin 12 high (bit 12 of ODR) */
-    GPIOD->ODR |= (1UL << 12);
+    /* drive PD12 high */
+    GPIOD->ODR |= GPIO_ODR_OD12;
 
     for (;;)
     {
     }
 }
+
