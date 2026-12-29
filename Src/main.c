@@ -34,6 +34,16 @@ void SysTick_Handler(void)
     ms_ticks++;
 }
 
+void delay_ms(uint32_t ms)
+{
+    uint32_t start = ms_ticks;
+
+    while ((ms_ticks - start) < ms)
+    {
+        /* wait: SysTick_Handler keeps ms_ticks moving */
+    }
+}
+
 int main(void)
 {
     systick_init();
@@ -47,9 +57,12 @@ int main(void)
 
     /* drive PD12 high */
     GPIOD->ODR |= GPIO_ODR_OD12;
+        for (;;)
 
-    for (;;)
-    {
+        {
+            GPIOD->ODR ^= GPIO_ODR_OD12;   /* flip PD12 */
+            delay_ms(500);                 /* wait */
+        }
     }
-}
+
 
