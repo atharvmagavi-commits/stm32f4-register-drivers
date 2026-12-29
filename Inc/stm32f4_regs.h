@@ -37,6 +37,13 @@ typedef struct {
 
 _Static_assert(offsetof(GPIO_TypeDef, AFRH) == 0x24, "GPIO AFRH offset wrong");
 
+typedef struct {
+    volatile uint32_t CTRL;     /* 0x00 */
+    volatile uint32_t LOAD;     /* 0x04 */
+    volatile uint32_t VAL; /*0x08*/
+    volatile uint32_t CALIB; /*0x0C*/
+} SysTick_TypeDef;
+
 
  typedef struct {
      volatile uint32_t CR;            /* 0x00 */
@@ -74,12 +81,15 @@ _Static_assert(offsetof(GPIO_TypeDef, AFRH) == 0x24, "GPIO AFRH offset wrong");
 _Static_assert(offsetof(RCC_TypeDef, AHB1ENR)    == 0x30, "RCC AHB1ENR offset wrong");
 _Static_assert(offsetof(RCC_TypeDef, APB2ENR)    == 0x44, "RCC APB2ENR offset wrong");
 _Static_assert(offsetof(RCC_TypeDef, PLLI2SCFGR) == 0x84, "RCC PLLI2SCFGR offset wrong");
+_Static_assert(offsetof(SysTick_TypeDef, VAL) == 0x08, "SysTick VAL offset wrong");
 
 #define RCC  ((RCC_TypeDef *) RCC_BASE)
 #define RCC_AHB1ENR_GPIODEN   (1UL << 3)
 #define GPIO_MODER_MODE12_MASK (3UL << 24)
 #define GPIO_MODER_MODE12_OUT  (1UL << 24)
 #define GPIO_ODR_OD12 (1UL << 12)
+#define SYSTICK_BASE (0xE000E010UL)
+#define SYSTICK  ((SysTick_TypeDef *) SYSTICK_BASE)
 #endif /* STM32F4_REGS_H_ */
 
 
